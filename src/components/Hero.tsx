@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/portfolioData';
-import heroPhoto from '@/assets/hero-photo.png.asset.json';
+
 
 const Hero = () => {
   return (
