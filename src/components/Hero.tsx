@@ -3,7 +3,6 @@ import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/portfolioData';
 
-
 const Hero = () => {
   return (
     <section id="home" className="relative overflow-hidden pt-32 pb-24">
