@@ -61,7 +61,7 @@ const Hero = () => {
               <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-primary/30 via-accent/20 to-primary/10 blur-2xl" />
               <div className="relative h-64 w-64 overflow-hidden rounded-full border-2 border-border/60 bg-card shadow-2xl sm:h-80 sm:w-80 lg:h-96 lg:w-96">
                 <img
-                  src={heroPhoto.url}
+                  src="/hero-photo.png"
                   alt={`${profile.name} — Cybersecurity Analyst`}
                   className="h-full w-full object-cover object-top"
                 />
