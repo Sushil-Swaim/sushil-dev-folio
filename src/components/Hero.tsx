@@ -1,94 +1,71 @@
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
-import profileImage from '@/assets/profile.jpg';
+import { profile } from '@/data/portfolioData';
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Decorative Background Elements */}
-      <div className="absolute inset-0 gradient-hero opacity-50" />
-      <div className="absolute top-20 right-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="text-center lg:text-left animate-fade-in-up">
-            <p className="text-primary font-medium mb-4 text-sm sm:text-base">WEB DEVELOPER | MCA STUDENT</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6 leading-tight">
-              Hello, I'm <br />
-              <span className="text-primary">Sushil Kumar Swain</span>
-            </h1>
-            <p className="text-muted-foreground text-base sm:text-lg lg:text-xl mb-8 max-w-2xl mx-auto lg:mx-0">
-              A passionate MCA student at Lovely Professional University, specializing in creating dynamic, 
-              responsive websites and building modern web solutions.
-            </p>
-            
-            <div className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8">
-              <Button size="lg" asChild className="group">
-                <a href="#portfolio">
-                  View My Work
-                  <ArrowDown className="ml-2 group-hover:translate-y-1 transition-smooth" size={18} />
-                </a>
-              </Button>
-              <Button variant="secondary" size="lg" asChild>
-                <a href="#contact">Contact Me</a>
-              </Button>
-            </div>
+    <section id="home" className="relative overflow-hidden pt-32 pb-24">
+      <div className="pointer-events-none absolute inset-0 gradient-hero" />
+      <div className="pointer-events-none absolute inset-0 grid-lines opacity-[0.15] [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)]" />
 
-            {/* Social Links */}
-            <div className="flex gap-4 justify-center lg:justify-start">
-              <a 
-                href="https://github.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-3 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg transition-smooth"
-              >
-                <Github size={20} />
+      <div className="relative mx-auto max-w-6xl px-5">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="max-w-3xl"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs text-muted-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            Open to full-stack &amp; security roles
+          </span>
+
+          <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">
+            Full Stack Developer specialized in building{' '}
+            <span className="text-gradient">scalable web applications</span>
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {profile.subheadline}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button size="lg" asChild>
+              <a href="#projects">
+                View Projects <ArrowRight className="ml-2 h-4 w-4" />
               </a>
-              <a 
-                href="https://linkedin.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-3 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg transition-smooth"
-              >
-                <Linkedin size={20} />
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <a href={profile.resumeUrl} download>
+                <Download className="mr-2 h-4 w-4" /> Download Resume
               </a>
-              <a 
-                href="mailto:sushil@example.com"
-                className="p-3 bg-secondary hover:bg-primary hover:text-primary-foreground rounded-lg transition-smooth"
-              >
-                <Mail size={20} />
-              </a>
-            </div>
+            </Button>
           </div>
 
-          {/* Right Content - Profile Image */}
-          <div className="flex justify-center lg:justify-end animate-scale-in">
-            <div className="relative">
-              {/* Decorative Ring */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-primary to-accent rounded-full opacity-20 blur-2xl animate-glow" />
-              
-              {/* Image Container */}
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-primary/30">
-                <img 
-                  src={profileImage} 
-                  alt="Sushil Kumar Swain" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute top-0 right-0 w-20 h-20 border-4 border-accent rounded-full -translate-y-2 translate-x-2" />
-              <div className="absolute bottom-0 left-0 w-16 h-16 bg-primary/20 rounded-full translate-y-2 -translate-x-2 animate-pulse" />
-            </div>
+          <div className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin className="h-4 w-4 text-primary" /> {profile.location}
           </div>
-        </div>
-      </div>
+        </motion.div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <ArrowDown className="text-primary" size={32} />
+        <motion.dl
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4"
+        >
+          {[
+            { k: '2+', v: 'Professional roles' },
+            { k: '5+', v: 'Full-stack projects' },
+            { k: '8.32', v: 'BCA CGPA' },
+            { k: '3', v: 'Certifications' },
+          ].map((s) => (
+            <div key={s.v} className="bg-card px-5 py-6">
+              <dt className="text-2xl font-semibold text-foreground">{s.k}</dt>
+              <dd className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{s.v}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
