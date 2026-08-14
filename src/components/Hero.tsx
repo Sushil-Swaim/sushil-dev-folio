@@ -66,7 +66,7 @@ const Hero = () => {
                   className="h-full w-full object-cover object-top"
                 />
               </div>
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-border bg-secondary/90 px-4 py-1.5 text-xs font-medium text-foreground backdrop-blur-sm">
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-secondary/90 px-4 py-1.5 text-xs font-medium text-foreground backdrop-blur-sm">
                 {profile.name}
               </div>
             </div>
