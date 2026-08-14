@@ -1,9 +1,9 @@
 export const profile = {
   name: "Sushil Kumar Swain",
-  role: "Full Stack Web Developer",
-  headline: "Full Stack Developer specialized in building scalable web applications",
+  role: "Cybersecurity Analyst & Full Stack Developer",
+  headline: "Cybersecurity analyst securing applications and networks end to end",
   subheadline:
-    "MCA candidate at Lovely Professional University with hands-on experience shipping responsive full-stack products across PHP, MySQL, JavaScript and Python — plus a strong foundation in network security.",
+    "MCA candidate at Lovely Professional University focused on SOC fundamentals, vulnerability assessment and ethical hacking — backed by full-stack engineering experience that lets me find, exploit and fix weaknesses in the same codebase.",
   location: "Cuttack, Odisha, India 754221",
   email: "sushilswain045@gmail.com",
   phone: "+91 7849089629",
@@ -63,15 +63,15 @@ export const projects = [
   },
 ];
 
-export const projectFilters = ["All", "Web", "Security"];
+export const projectFilters = ["All", "Security", "Web"];
 
 export const techStack = [
-  { category: "Programming", items: ["Java", "Python", "JavaScript", "PHP"] },
-  { category: "Databases", items: ["MySQL", "MongoDB", "PostgreSQL"] },
-  { category: "Networking & Security", items: ["TCP/IP", "DNS", "HTTP/HTTPS", "SOC Basics", "Log Analysis", "Incident Response"] },
-  { category: "Tools", items: ["Nmap", "Nessus", "Wireshark", "OpenVAS", "Kali Linux", "Git", "GitHub", "VS Code"] },
-  { category: "Core Concepts", items: ["DSA", "OOP", "DBMS", "OS", "REST APIs"] },
-  { category: "Systems & Soft Skills", items: ["Windows", "Linux", "Analytical Thinking", "Problem Solving", "Communication"] },
+  { category: "Security Operations", items: ["SOC Basics", "Log Analysis", "Incident Response", "Threat Detection", "Vulnerability Assessment"] },
+  { category: "Security Tools", items: ["Nmap", "Nessus", "Wireshark", "OpenVAS", "Kali Linux", "Metasploit Basics"] },
+  { category: "Networking", items: ["TCP/IP", "DNS", "HTTP/HTTPS", "Firewalls", "Packet Analysis"] },
+  { category: "Programming & Scripting", items: ["Python", "Java", "JavaScript", "PHP", "Bash"] },
+  { category: "Databases & Web", items: ["MySQL", "MongoDB", "PostgreSQL", "REST APIs", "Secure Auth"] },
+  { category: "Systems & Core Concepts", items: ["Linux", "Windows", "DSA", "OOP", "DBMS", "OS", "Git/GitHub"] },
 ];
 
 export const certificates = [
@@ -113,7 +113,8 @@ export const education = [
 
 export const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Stack", href: "#stack" },
+  { label: "Focus", href: "#focus" },
+  { label: "Skills", href: "#stack" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },

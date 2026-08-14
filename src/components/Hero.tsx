@@ -18,12 +18,13 @@ const Hero = () => {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Open to full-stack &amp; security roles
+            Open to SOC Analyst &amp; Security Engineering roles
           </span>
 
           <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">
-            Full Stack Developer specialized in building{' '}
-            <span className="text-gradient">scalable web applications</span>
+            Cybersecurity analyst securing{' '}
+            <span className="text-gradient">applications and networks</span>{' '}
+            end to end
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -55,8 +56,8 @@ const Hero = () => {
           className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4"
         >
           {[
-            { k: '2+', v: 'Professional roles' },
-            { k: '5+', v: 'Full-stack projects' },
+            { k: 'SOC', v: 'Analyst track' },
+            { k: '6+', v: 'Security tools used' },
             { k: '8.32', v: 'BCA CGPA' },
             { k: '3', v: 'Certifications' },
           ].map((s) => (
