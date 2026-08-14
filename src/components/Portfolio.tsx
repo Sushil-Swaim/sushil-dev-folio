@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import ProjectCard from './ProjectCard';
 import { projectFilters, projects } from '@/data/portfolioData';
@@ -34,11 +33,9 @@ const Portfolio = () => {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-          <AnimatePresence mode="popLayout">
             {visible.map((project, i) => (
               <ProjectCard key={project.title} project={project} index={i} />
             ))}
-          </AnimatePresence>
         </div>
       </div>
     </section>
