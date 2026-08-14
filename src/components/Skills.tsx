@@ -8,8 +8,8 @@ const Skills = () => {
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading
           eyebrow="Tech Stack"
-          title="Tools I build and secure systems with"
-          description="A categorized view of the languages, databases and tooling I work with day to day."
+          title="Tools I use to secure and build systems"
+          description="Security operations, offensive tooling and the engineering skills behind them."
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

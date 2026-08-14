@@ -57,7 +57,7 @@ const Contact = () => {
         <SectionHeading
           eyebrow="Contact"
           title="Let's build something together"
-          description="Open to full-stack development and security-focused roles, internships and freelance work."
+          description="Actively looking for cybersecurity roles — SOC analyst, security engineering and VAPT internships."
         />
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">

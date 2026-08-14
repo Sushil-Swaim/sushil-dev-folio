@@ -113,6 +113,7 @@ export const education = [
 
 export const navLinks = [
   { label: "Home", href: "#home" },
+  { label: "Focus", href: "#focus" },
   { label: "Skills", href: "#stack" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
