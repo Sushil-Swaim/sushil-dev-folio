@@ -1,95 +1,99 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
+import { navLinks, profile } from '@/data/portfolioData';
 import { Button } from '@/components/ui/button';
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('#home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const current = navLinks
+        .map((l) => document.querySelector(l.href) as HTMLElement | null)
+        .filter(Boolean)
+        .find((el) => el!.getBoundingClientRect().top <= 120 && el!.getBoundingClientRect().bottom > 120);
+      if (current) setActive(`#${current.id}`);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  const scrollToSection = (href: string) => {
-    setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-smooth ${
-        isScrolled ? 'bg-card/95 backdrop-blur-md border-b border-border card-shadow' : 'bg-transparent'
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-smooth ${
+        scrolled ? 'glass border-b border-border' : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          <a href="#home" className="text-xl lg:text-2xl font-bold text-primary hover:scale-105 transition-smooth">
-            SKS
-          </a>
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <a href="#home" className="font-semibold tracking-tight">
+          <span className="text-primary">{'</'}</span> Sushil
+          <span className="text-muted-foreground"> Swain</span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.name}
-                onClick={() => scrollToSection(link.href)}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-smooth relative group"
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className={`rounded-full px-3 py-1.5 text-sm transition-smooth hover:text-foreground ${
+                  active === link.href ? 'bg-secondary text-foreground' : 'text-muted-foreground'
+                }`}
               >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-              </button>
-            ))}
-            <Button variant="default" size="sm" asChild>
-              <a href="#contact">Get in Touch</a>
-            </Button>
-          </div>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-foreground hover:text-primary transition-smooth"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        <div className="hidden items-center gap-1 md:flex">
+          <Button variant="ghost" size="icon" asChild>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <Github className="h-4 w-4" />
+            </a>
+          </Button>
+          <Button variant="ghost" size="icon" asChild>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <Linkedin className="h-4 w-4" />
+            </a>
+          </Button>
+          <Button variant="ghost" size="icon" asChild>
+            <a href={`mailto:${profile.email}`} aria-label="Email">
+              <Mail className="h-4 w-4" />
+            </a>
+          </Button>
         </div>
 
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden py-4 animate-fade-in border-t border-border">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <button
-                  key={link.name}
-                  onClick={() => scrollToSection(link.href)}
-                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-smooth text-left"
+        <button
+          className="md:hidden text-foreground"
+          onClick={() => setOpen((o) => !o)}
+          aria-label="Toggle menu"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div className="glass border-t border-border md:hidden">
+          <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-2.5 text-sm text-muted-foreground hover:text-foreground"
                 >
-                  {link.name}
-                </button>
-              ))}
-              <Button variant="default" size="sm" asChild className="w-full">
-                <a href="#contact">Get in Touch</a>
-              </Button>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
   );
 };
 
