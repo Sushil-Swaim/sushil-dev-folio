@@ -1,180 +1,120 @@
 import { useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import { z } from 'zod';
+import { toast } from 'sonner';
+import { Github, Linkedin, Mail, Phone, Send } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail, Phone, MapPin, Send, Github, Linkedin } from 'lucide-react';
-import { toast } from 'sonner';
+import { profile } from '@/data/portfolioData';
+
+const schema = z.object({
+  name: z.string().trim().nonempty({ message: 'Name is required' }).max(100, { message: 'Name must be under 100 characters' }),
+  email: z.string().trim().email({ message: 'Enter a valid email' }).max(255, { message: 'Email must be under 255 characters' }),
+  message: z.string().trim().nonempty({ message: 'Message is required' }).max(1000, { message: 'Message must be under 1000 characters' }),
+});
+
+type Errors = Partial<Record<'name' | 'email' | 'message', string>>;
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState<Errors>({});
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success('Message sent successfully! I\'ll get back to you soon.');
-    setFormData({ name: '', email: '', message: '' });
+    const result = schema.safeParse(form);
+    if (!result.success) {
+      const fieldErrors: Errors = {};
+      result.error.issues.forEach((issue) => {
+        const key = issue.path[0] as keyof Errors;
+        if (!fieldErrors[key]) fieldErrors[key] = issue.message;
+      });
+      setErrors(fieldErrors);
+      return;
+    }
+    setErrors({});
+    setSending(true);
+    const { name, email, message } = result.data;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+      `Portfolio enquiry from ${name}`,
+    )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
+    setSending(false);
+    toast.success('Opening your email client…');
+    setForm({ name: '', email: '', message: '' });
   };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'sushilswain@example.com',
-      link: 'mailto:sushilswain@example.com',
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+91 XXXXX XXXXX',
-      link: 'tel:+91XXXXXXXXXX',
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'Punjab, India',
-      link: null,
-    },
-  ];
-
-  const socialLinks = [
-    {
-      icon: Github,
-      label: 'GitHub',
-      link: 'https://github.com',
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      link: 'https://linkedin.com',
-    },
+  const channels = [
+    { icon: Mail, label: profile.email, href: `mailto:${profile.email}` },
+    { icon: Phone, label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
+    { icon: Linkedin, label: 'linkedin.com/in/sushil-swain', href: profile.linkedin },
+    { icon: Github, label: 'github.com/Sushil-Swain', href: profile.github },
   ];
 
   return (
-    <section id="contact" className="py-20 lg:py-32 bg-secondary/30 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent" />
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-in">
-          <p className="text-primary font-semibold mb-2 text-sm uppercase tracking-wider">Get In Touch</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Let's Work Together
-          </h2>
-          <div className="w-20 h-1 bg-primary mx-auto" />
-        </div>
+    <section id="contact" className="py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHeading
+          eyebrow="Contact"
+          title="Let's build something together"
+          description="Open to full-stack development and security-focused roles, internships and freelance work."
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Info */}
-          <div className="space-y-8 animate-fade-in-up">
-            <div>
-              <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
-              <div className="space-y-4">
-                {contactInfo.map((info, index) => (
-                  <Card key={index} className="gradient-card border-border/50 hover:border-primary/50 transition-smooth">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-4">
-                        <div className="p-3 bg-primary/10 rounded-lg">
-                          <info.icon className="text-primary" size={20} />
-                        </div>
-                        <div>
-                          <p className="text-sm text-muted-foreground">{info.label}</p>
-                          {info.link ? (
-                            <a 
-                              href={info.link}
-                              className="font-medium hover:text-primary transition-smooth"
-                            >
-                              {info.value}
-                            </a>
-                          ) : (
-                            <p className="font-medium">{info.value}</p>
-                          )}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div>
-              <h3 className="text-xl font-bold mb-4">Connect on Social Media</h3>
-              <div className="flex gap-4">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-4 bg-card hover:bg-primary/10 border border-border hover:border-primary rounded-lg transition-smooth group"
-                  >
-                    <social.icon className="text-muted-foreground group-hover:text-primary transition-smooth" size={24} />
-                  </a>
-                ))}
-              </div>
-            </div>
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+          <div className="space-y-3">
+            {channels.map((c) => (
+              <a
+                key={c.label}
+                href={c.href}
+                target={c.href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-border gradient-card p-4 transition-smooth hover:border-primary/40"
+              >
+                <span className="rounded-lg border border-border bg-secondary/60 p-2">
+                  <c.icon className="h-4 w-4 text-primary" />
+                </span>
+                <span className="text-sm text-muted-foreground">{c.label}</span>
+              </a>
+            ))}
           </div>
 
-          {/* Contact Form */}
-          <Card className="gradient-card border-border/50 animate-fade-in-up delay-200">
-            <CardContent className="p-6 sm:p-8">
-              <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
-                    Your Name
-                  </label>
-                  <Input
-                    id="name"
-                    type="text"
-                    placeholder="John Doe"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    required
-                    className="bg-secondary/50 border-border focus:border-primary"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
-                    Your Email
-                  </label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="john@example.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    required
-                    className="bg-secondary/50 border-border focus:border-primary"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    Your Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    placeholder="Tell me about your project..."
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    required
-                    className="bg-secondary/50 border-border focus:border-primary resize-none"
-                  />
-                </div>
-
-                <Button type="submit" size="lg" className="w-full group">
-                  <Send size={18} className="mr-2 group-hover:translate-x-1 transition-smooth" />
-                  Send Message
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 rounded-xl border border-border gradient-card p-6"
+          >
+            <div>
+              <Input
+                placeholder="Your name"
+                value={form.name}
+                maxLength={100}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+              />
+              {errors.name && <p className="mt-1.5 text-xs text-destructive">{errors.name}</p>}
+            </div>
+            <div>
+              <Input
+                type="email"
+                placeholder="you@example.com"
+                value={form.email}
+                maxLength={255}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+              {errors.email && <p className="mt-1.5 text-xs text-destructive">{errors.email}</p>}
+            </div>
+            <div>
+              <Textarea
+                rows={6}
+                placeholder="Tell me about the role or project…"
+                value={form.message}
+                maxLength={1000}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+              />
+              {errors.message && <p className="mt-1.5 text-xs text-destructive">{errors.message}</p>}
+            </div>
+            <Button type="submit" className="w-full" disabled={sending}>
+              <Send className="mr-2 h-4 w-4" /> Send message
+            </Button>
+          </form>
         </div>
       </div>
     </section>
