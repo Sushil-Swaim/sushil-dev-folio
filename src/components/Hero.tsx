@@ -81,7 +81,7 @@ const Hero = () => {
           {[
             { k: 'SOC', v: 'Analyst track' },
             { k: '6+', v: 'Security tools used' },
-            { k: '8.32', v: 'BCA CGPA' },
+            { k: '7.02', v: 'MCA CGPA' },
             { k: '3', v: 'Certifications' },
           ].map((s) => (
             <div key={s.v} className="bg-card px-5 py-6">
