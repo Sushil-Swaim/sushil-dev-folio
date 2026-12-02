@@ -1,13 +1,33 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/portfolioData';
+import cyberBackground from '@/assets/cyber-operations-background.mp4.asset.json';
 
 const Hero = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="home" className="relative overflow-hidden pt-32 pb-24">
-      <div className="pointer-events-none absolute inset-0 gradient-hero" />
-      <div className="pointer-events-none absolute inset-0 grid-lines opacity-[0.15] [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {prefersReducedMotion === false && (
+          <video
+            aria-hidden="true"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover opacity-80"
+          >
+            <source src={cyberBackground.url} type="video/mp4" />
+          </video>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-background/45 to-background/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/55 to-background" />
+        <div className="absolute inset-0 gradient-hero" />
+        <div className="absolute inset-0 grid-lines opacity-[0.15] [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)]" />
+      </div>
 
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -58,6 +78,15 @@ const Hero = () => {
           >
             <div className="relative">
               <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-primary/30 via-accent/20 to-primary/10 blur-2xl" />
+              <motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-5 rounded-full border border-dashed border-primary/25"
+                animate={prefersReducedMotion === false ? { rotate: 360 } : undefined}
+                transition={{ duration: 36, ease: 'linear', repeat: Infinity }}
+              >
+                <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-primary shadow-glow" />
+                <span className="absolute bottom-8 right-1 h-1.5 w-1.5 rounded-full bg-accent" />
+              </motion.div>
               <div className="relative h-64 w-64 overflow-hidden rounded-full border-2 border-border/60 bg-card shadow-2xl sm:h-80 sm:w-80 lg:h-96 lg:w-96">
                 <img
                   src="/hero-photo.png"
